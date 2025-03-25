@@ -1,0 +1,50 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserTypes {
+  CLIENT
+  PROVIDER
+}
+
+model User {
+  id        String   @id @default(uuid())
+  name      String
+  email     String   @unique
+  password  String
+  avatar    String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  deleted   Boolean  @default(false)
+
+  apointments Appointment[] @relation("ClientAppointments")
+}
+
+model Appointment {
+  id         String   @id @default(uuid())
+  date       DateTime
+  clientId   String
+  providerId String
+  client     User     @relation("ClientAppointments", fields: [clientId], references: [id])
+  provider   Provider @relation("ProviderAppointments", fields: [providerId], references: [id])
+  updatedAt  DateTime @updatedAt
+
+  @@unique([date, providerId])
+}
+
+model Provider {
+  id        String   @id @default(uuid())
+  name      String
+  email     String   @unique
+  password  String
+  avatar    String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  appointments Appointment[] @relation("ProviderAppointments")
+}

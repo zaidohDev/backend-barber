@@ -1,0 +1,38 @@
+{
+  "compilerOptions": {
+    "moduleResolution": "node",
+    /* Configurações básicas */
+    "target": "es2020", // Versão do JavaScript gerado
+    "module": "commonjs", // Sistema de módulos
+    "outDir": "./dist", // Pasta de saída para os arquivos compilados
+    "rootDir": "./src", // Pasta raiz do código fonte
+    "strict": true, // Habilita todas as verificações de tipo estritas
+    "esModuleInterop": true, // Permite importar módulos CommonJS como ES Modules
+    "skipLibCheck": true, // Ignora a verificação de tipos nas bibliotecas instaladas
+    "forceConsistentCasingInFileNames": true, // Força consistência no casing dos nomes de arquivos
+
+    /* Configurações para decorators e metadados */
+    "experimentalDecorators": true, // Habilita suporte a decorators
+    "emitDecoratorMetadata": true, // Emite metadados para decorators (necessário para tsyringe)
+
+    /* Configurações de caminhos (path mapping) */
+    "baseUrl": "./src", // Define a base para os caminhos absolutos
+    "paths": {
+      "@modules/*": ["modules/*"], // Mapeia caminhos como @modules/users
+      "@shared/*": ["shared/*"], // Mapeia caminhos como @shared/errors
+      "@config/*": ["config/*"] // Mapeia caminhos como @config/upload
+    },
+
+    /* Configurações de geração de código */
+    "sourceMap": true, // Gera arquivos .map para depuração
+    "removeComments": true, // Remove comentários no código compilado
+    "noEmitOnError": true, // Não emite código se houver erros de compilação
+
+    /* Configurações de tipagem */
+    "typeRoots": ["./node_modules/@types", "./src/@types"], // Define onde procurar tipos
+    "types": ["node", "jest"], // Tipos globais que serão incluídos
+    "allowJs": true // Permite a compilação de arquivos JavaScript
+  },
+  "include": ["src/**/*.ts"], // Inclui todos os arquivos na pasta src
+  "exclude": ["node_modules", "dist", "tests"] // Exclui pastas desnecessárias
+}
